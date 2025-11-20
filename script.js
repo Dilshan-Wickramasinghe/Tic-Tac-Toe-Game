@@ -1,7 +1,7 @@
 const cells = document.querySelectorAll('.cell');
 const titleHeader = document.querySelector('#titleHeader');
 const xPlayerDisplay = document.querySelector('#xPlayerDisplay');
-const oPlayerDisplay = document.querySelector('#restartBtn');
+const oPlayerDisplay = document.querySelector('#oPlayerDisplay');
 const restartBtn = document.querySelector('#restartBtn');
 
 let player = 'X';
@@ -36,7 +36,7 @@ function tapcell(cell, index) {
 function updateCell(cell, index) {
     cell.textContent = player
     inputCell[index] = player
-    cell.style.color = player === 'X' ? 'blue' : 'red'
+    cell.style.color = player === 'X' ? '#1281d0' : '#8e2dd8'
 
 }
 
@@ -46,6 +46,10 @@ function changePlayer() {
 }
 
 function randomPick() {
+    if (inputCell.every(cell => cell !== '')) {
+        return;
+    }
+
     isPauseGame = true
     setTimeout(() => {
         let randomIndex
@@ -53,7 +57,7 @@ function randomPick() {
             randomIndex = Math.floor(Math.random() * inputCell.length)
         } while (inputCell[randomIndex] !== '')
 
-        updateCell(cells[randomIndex], randomIndex, player)
+        updateCell(cells[randomIndex], randomIndex)
         if (!checkWinner()) {
             changePlayer()
             isPauseGame = false
@@ -84,7 +88,7 @@ function declareWinner(winningIndices) {
     isPauseGame = true
 
     winningIndices.forEach(index =>
-        cells[index].style.backgroundColor = 'yellow'
+        cells[index].style.backgroundColor = 'darkgreen'
     )
     restartBtn.style.visibility = 'visible'
 }
