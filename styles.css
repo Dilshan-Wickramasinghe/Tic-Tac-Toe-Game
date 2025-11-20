@@ -17,12 +17,13 @@ main {
 }
 
 #header {
-  border: solid;
   display: flex;
   width: 253px;
   justify-content: space-between;
+  align-items: center;
   margin-bottom: 30px;
 }
+
 #header .player {
   background: #0a0519;
   width: 60px;
@@ -39,8 +40,8 @@ main {
   transition: 0.3s;
 }
 
-#header .player:hover{
-    border: solid 4px #2A2343;
+#header .player:hover {
+  border: solid 4px #2A2343;
 }
 
 
@@ -49,17 +50,17 @@ main {
   opacity: 1;
 }
 
-#header #xPlayerDisplay{
-    opacity: 1;
-    border: solid 4px #2A2343;
+#header #xPlayerDisplay {
+  opacity: 1;
+  border: solid 4px #2A2343;
 }
 
-#header #xPlayerDisplay{
-    color: #1892EA;
+#header #xPlayerDisplay {
+  color: #1f567d;
 }
 
-#header #oPlayerDisplay{
-    color: #A737FF;
+#header #oPlayerDisplay {
+  color: #652c91;
 }
 
 #board {
@@ -70,21 +71,36 @@ main {
 }
 
 #board .cell {
-    background: #17122A;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 36px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s background;
+  background: #17122A;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s background;
 }
 
 #board .cell:hover {
-    background: #2A2343;
+  background: #2A2343;
 }
 
 #restartBtn {
-    margin-top: 30px;
+  margin-top: 30px;
+  width: 235px;
+  background: #17122A;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s background;
+  visibility: hidden;
+
+}
+
+#restartBtn:hover {
+  background: #2A2343;
 }
